@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>URMS Automation Helper</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            margin: 28px;
+            color: #1f2937;
+            background: #f6f8fb;
+        }
+
+        .card {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #ffffff;
+            border: 1px solid #d8dee9;
+            border-radius: 10px;
+            padding: 22px;
+        }
+
+        h2 {
+            margin-top: 0;
+            margin-bottom: 8px;
+        }
+
+        .note {
+            margin-top: 0;
+            color: #475569;
+        }
+
+        .actions {
+            display: flex;
+            gap: 10px;
+            flex-wrap: wrap;
+            margin: 14px 0;
+        }
+
+        button, a.btn {
+            border: none;
+            background: #0b63ce;
+            color: #fff;
+            font-size: 14px;
+            padding: 10px 14px;
+            border-radius: 8px;
+            cursor: pointer;
+            text-decoration: none;
+            display: inline-block;
+        }
+
+        button.secondary {
+            background: #334155;
+        }
+
+        #status {
+            margin: 8px 0 14px;
+            color: #0f5132;
+            min-height: 18px;
+        }
+
+        textarea {
+            width: 100%;
+            min-height: 280px;
+            border: 1px solid #cbd5e1;
+            border-radius: 8px;
+            padding: 10px;
+            font-family: Consolas, monospace;
+            font-size: 13px;
+            line-height: 1.35;
+            box-sizing: border-box;
+            background: #f8fafc;
+        }
+    </style>
+</head>
+<body>
+<div class="card">
+    <h2>URMS Auto Login (Cross-Origin Fixed)</h2>
+    <p class="note">
+        iframe থেকে অন্য domain control করা browser block করে। তাই এই version script-টা সরাসরি
+        urms-awp.ulab.edu.bd page context-এ চালানোর জন্য তৈরি করা হয়েছে।
+    </p>
+
+    <div class="actions">
+        <a class="btn" href="https://urms-awp.ulab.edu.bd/Account/Login?ReturnUrl=%2FAccount%2F" target="_blank" rel="noopener noreferrer">Open Login Page</a>
+        <button class="secondary" type="button" onclick="copyScript()">Copy Console Script</button>
+        <a id="bookmarkletLink" class="btn" href="#">Run via Bookmarklet</a>
+    </div>
+
+    <div id="status"></div>
+
+    <label for="scriptBox">Console Script</label>
+    <textarea id="scriptBox" title="Console script for URMS automation" readonly></textarea>
+</div>
+
+<script>
+const scriptText = `(async function () {
+    const USERNAME_TEXT = "Shajedul.alam";
+    const PASSWORD_TEXT = "nazneen12";
+
+    function delay(ms) {
+        return new Promise(function (resolve) {
+            setTimeout(resolve, ms);
+        });
+    }
+
+    function getFocusableElements(doc) {
+        const selector = [
+            "a[href]",
+            "button:not([disabled])",
+            "input:not([disabled]):not([type='hidden'])",
+            "select:not([disabled])",
+            "textarea:not([disabled])",
+            "[tabindex]:not([tabindex='-1'])"
+        ].join(",");
+
+        return Array.from(doc.querySelectorAll(selector)).filter(function (el) {
+            return el.offsetParent !== null;
+        });
+    }
+
+    function focusNextElement(doc) {
+        const focusable = getFocusableElements(doc);
+        if (focusable.length === 0) {
+            return false;
+        }
+
+        const active = doc.activeElement;
+        const currentIndex = focusable.indexOf(active);
+        const nextIndex = currentIndex >= 0 ? (currentIndex + 1) % focusable.length : 0;
+        focusable[nextIndex].focus();
+        return true;
+    }
+
+    function setValueOnActiveElement(doc, text) {
+        const active = doc.activeElement;
+        if (!active) {
+            return false;
+        }
+
+        const tag = active.tagName ? active.tagName.toLowerCase() : "";
+        if (tag !== "input" && tag !== "textarea") {
+            return false;
+        }
+
+        active.value = text;
+        active.dispatchEvent(new Event("input", { bubbles: true }));
+        active.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+    }
+
+    function clickEnter(doc) {
+        const preferred = doc.querySelector("button[type='submit'], input[type='submit']");
+        if (preferred) {
+            preferred.click();
+            return true;
+        }
+
+        const active = doc.activeElement;
+        if (active && active.form) {
+            active.form.requestSubmit();
+            return true;
+        }
+
+        return false;
+    }
+
+    const doc = document;
+
+    for (let i = 0; i < 3; i++) {
+        focusNextElement(doc);
+        await delay(350);
+    }
+
+    setValueOnActiveElement(doc, USERNAME_TEXT);
+    await delay(350);
+
+    focusNextElement(doc);
+    await delay(350);
+
+    setValueOnActiveElement(doc, PASSWORD_TEXT);
+    await delay(350);
+
+    focusNextElement(doc);
+    await delay(350);
+
+    clickEnter(doc);
+})();`;
+
+function setStatus(message, isError) {
+    const status = document.getElementById("status");
+    status.textContent = message;
+    status.style.color = isError ? "#b42318" : "#0f5132";
+}
+
+function copyScript() {
+    navigator.clipboard.writeText(scriptText)
+        .then(function () {
+            setStatus("Script copied. Open the login page, press F12, paste, then Enter.", false);
+        })
+        .catch(function () {
+            setStatus("Copy failed. Please copy manually from the box below.", true);
+        });
+}
+
+document.getElementById("scriptBox").value = scriptText;
+document.getElementById("bookmarkletLink").href = "javascript:eval(decodeURIComponent('" + encodeURIComponent(scriptText) + "'))";
+setStatus("Ready. Use Open Login Page, then run copied script from DevTools console.", false);
+</script>
+</body>
+</html>

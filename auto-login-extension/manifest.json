@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Auto Login Helper",
+  "version": "1.0",
+  "description": "Auto fill login form and submit.",
+  "permissions": [
+    "activeTab",
+    "scripting"
+  ],
+  "host_permissions": [
+    "https://urms-awp.ulab.edu.bd/*"
+  ],
+  "content_scripts": [
+    {
+      "matches": [
+        "https://urms-awp.ulab.edu.bd/Account/Login*"
+      ],
+      "js": ["content.js"],
+      "run_at": "document_idle"
+    }
+  ]
+}
