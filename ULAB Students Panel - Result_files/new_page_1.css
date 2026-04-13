@@ -1,0 +1,247 @@
+BODY
+{
+    FONT-SIZE: 11px;
+    COLOR: #003300;
+    FONT-FAMILY: Arial;
+    BACKGROUND-COLOR: #dfe8f3
+}
+TABLE.noborder, .content td.noborder 
+{
+    BORDER-RIGHT: medium none;
+    BORDER-TOP: medium none;
+    BORDER-LEFT: medium none;
+    BORDER-BOTTOM: medium none
+}
+TABLE
+{
+    BORDER-RIGHT: #dfe8f3 5px solid;
+    BORDER-TOP: #dfe8f3 5px solid;
+    MARGIN: 5px auto;
+    BORDER-LEFT: #dfe8f3 5px solid;
+    BORDER-BOTTOM: #dfe8f3 5px solid;
+    BORDER-COLLAPSE: collapse
+}
+TABLE.main
+{
+    WIDTH: 804px
+}
+TD
+{
+    VERTICAL-ALIGN: middle;
+    BACKGROUND-COLOR: #ffffff
+}
+HR
+{
+    BORDER-RIGHT: #000000 0px solid;
+    BORDER-TOP: #000000 1px solid;
+    MARGIN: 0px auto 0px 0px;
+    BORDER-LEFT: #000000 0px solid;
+    WIDTH: 100%;
+    BORDER-BOTTOM: #000000 0px solid;
+    TEXT-ALIGN: left
+}
+.top_menu
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 14px;
+    VERTICAL-ALIGN: middle;
+    WIDTH: auto;
+    COLOR: #ffffff;
+    HEIGHT: 44px;
+    TEXT-ALIGN: center
+}
+.top_menu A
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 14px;
+    COLOR: #fff;
+    TEXT-DECORATION: none
+}
+.top_menu A:hover
+{
+    COLOR: #dfe888
+}
+table.content
+{
+    border: #0099cc 1px solid;    
+}
+.content th
+{
+    font-size: 12px;
+    color: white;
+    background-color: #0099cc;      
+    padding: 5px;
+}
+
+tr.TRsubmit {
+    text-align: center;
+}
+
+tr.TRcomment * {
+    vertical-align: middle;
+}
+
+.content td
+{
+    border: #0099cc 1px solid;
+    font-size: 12px;
+    padding: 5px;
+}
+TABLE.login
+{
+    BORDER-RIGHT: #ffffff 0px solid;
+    BORDER-TOP: #ffffff 0px solid;
+    BACKGROUND: #ffffff;
+    BORDER-LEFT: #ffffff 0px solid;
+    BORDER-BOTTOM: #ffffff 0px solid
+}
+.content
+{
+    FONT-WEIGHT: normal;
+    COLOR: black
+}
+.content A
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 13px;
+    COLOR: black;
+    TEXT-DECORATION: none
+}
+.content A:hover
+{
+    FONT-WEIGHT: bold;
+    COLOR: orange;
+    TEXT-DECORATION: underline
+}
+.powered_by
+{
+    PADDING-LEFT: 10px;
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 10px;
+    VERTICAL-ALIGN: middle;
+    WIDTH: 330px;
+    TEXT-ALIGN: left
+}
+.powered_by A
+{
+    FONT-WEIGHT: bold;
+    FONT-SIZE: 10px;
+    COLOR: #000000;
+    TEXT-ALIGN: center;
+    TEXT-DECORATION: none
+}
+.fontcss
+{
+face: Arial;
+color:#66CCFF;
+}
+
+span.label{
+    font-size: small;
+    color:gray;
+}
+
+.info, .success, .warning, .error {
+    border: 1px solid;
+    margin: 10px 40px;
+    padding:15px 10px 15px 50px;
+    background-repeat: no-repeat;
+    background-position: 10px center;-moz-border-radius:.5em;
+-webkit-border-radius:.5em;
+border-radius:.5em;
+font-weight: bold;
+font-size: small;
+text-align: left;
+
+}
+.info {
+    color: #00529B;
+    background-color: #BDE5F8;
+    background-image: url('images/info.png');
+}
+.success {
+    color: #4F8A10;
+    background-color: #DFF2BF;
+    background-image:url('images/success.png');
+}
+.warning {
+    color: #9F6000;
+    background-color: #FEEFB3;
+    background-image: url('images/warning.png');
+}
+.error {
+    color: #D8000C;
+    background-color: #FFBABA;
+    background-image: url('images/error.png');
+}
+
+ul#menubar {   
+list-style-type:none;
+margin:0;
+padding:0;
+
+}
+ul#menubar li
+{
+display:inline;
+}
+
+ul#menubar li:before {
+content: " | ";
+}
+
+ul#menubar li:first-child:before {
+content: none;
+}
+
+ul#menubar li.current span
+{
+    color: #FEEFB3;
+    font-size: large;   
+}
+
+.noborder td{
+    border:none;
+}
+
+.noborder td.label{
+    color: gray;
+    text-align: right;
+}
+
+.noborder td.infocell{
+    text-align: left;
+}
+
+h1, h2, h3{
+    font-weight: bold;
+    color: #00529B;
+}
+
+h2{
+    font-size: large;
+}
+
+h3{
+    font-size:medium;
+}
+
+.button {
+    background-color: #286090;
+    border-color: #204d74;
+    border: none;
+    color: white;
+    padding: 6px 12px;
+    text-align: center;
+    text-decoration: none;
+    display: inline-block;
+    font-size: 15px;
+    line-height: 1.42857143;
+    margin: 4px 2px;
+    cursor: pointer;
+    border-radius: 4px;    
+    
+
+
+
+}
